@@ -166,8 +166,14 @@ For example:
 
 The prefix "TZ=(TIME ZONE)" is also supported for legacy compatibility.
 
-Be aware that jobs scheduled during daylight-savings leap-ahead transitions will
-not be run!
+Daylight-saving transitions are normalized so a transition day does not lose or
+duplicate a fixed schedule. A wall-clock time in a spring-forward gap is kept
+on that day and shifted to the corresponding real time after the gap (for
+example, 02:30 when clocks jump from 02:00 to 03:00 is calculated as 03:30).
+During a fall-back overlap, a fixed wall-clock slot uses its first occurrence
+and the repeated copy is not returned again by a recurrence chain. Schedules
+with a rhythm that also matches one repeat length away, such as every minute or
+every hour, continue through both copies to preserve their elapsed-time cadence.
 
 Job Wrappers
 

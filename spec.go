@@ -53,9 +53,9 @@ const (
 	starBit = 1 << 63
 )
 
-// Next returns the next time this schedule is activated, greater than the given
-// time.  If no time can be found to satisfy the schedule, return the zero time.
-func (s *SpecSchedule) Next(t time.Time) time.Time {
+// nextLegacy is the original bit-field search. It is retained as the fast,
+// deterministic wall-clock matcher used by the DST-aware Next wrapper.
+func (s *SpecSchedule) nextLegacy(t time.Time) time.Time {
 	// General approach
 	//
 	// For Month, Day, Hour, Minute, Second:
